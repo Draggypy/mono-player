@@ -5,9 +5,9 @@
 # mono.
 
 **Reproductor de música y descargador de canciones, videos y playlists para Android.**  
-*Estilo minimalista monocromático con cassette retro pixel-art · Versión Oficial v1.6 · 100% Gratis*
+*Estilo minimalista monocromático con cassette retro pixel-art · Versión Oficial v1.7 · 100% Gratis*
 
-[![Descargar Oficial v1.6](https://img.shields.io/badge/Android-Descargar%20Mono%20v1.6%20Oficial-0A0A0A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/download/v1.6/Mono-v1.6-oficial.apk)
+[![Descargar Oficial v1.7](https://img.shields.io/badge/Android-Descargar%20Mono%20v1.7%20Oficial-0A0A0A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/download/v1.7/Mono-v1.7-oficial.apk)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-1A1A1A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/latest)
 [![Gratis](https://img.shields.io/badge/Descarga-100%25%20Gratis-303030?style=for-the-badge)](#instalación)
 
@@ -47,7 +47,7 @@
 | Función | Qué podés hacer |
 |---|---|
 | **Reproductor minimalista** | Estética monocromática en negro AMOLED con scroll vertical completo, buscador instantáneo, reproducción en segundo plano y controles en pantalla bloqueada. |
-| **Cassette retro pixel-art** | Animación a 60 fps con paleta retro (**rojo, amarillo, verde y azul**) exclusivamente en el cassette y en el logo animado **`mono.`** cuando suena la música o al abrir la app. |
+| **Cassette retro pixel-art** | Animación a 60 fps con paleta retro (**marrón clásico, arena pastel, verde bosque oscuro y terracota suave**) exclusivamente en el cassette y en el logo animado **`mono.`** cuando suena la música o al abrir la app. |
 | **Carpetas estilo Drive** | Navegá tu música agrupada en tarjetas clicables. Creá **carpetas nuevas dentro de la app**, importá carpetas de tu dispositivo y **mové cualquier pista** de una carpeta a otra en un toque. |
 | **Descargas en segundo plano** | Pegá un enlace para bajar **Audio MP3**, **Video MP4** o **playlists completas** eligiendo en qué carpeta guardar. Podés salir de la app o apagar la pantalla: sigue bajando en segundo plano y te envía una notificación al terminar. |
 | **Motor auto-actualizable** | Si una descarga falla por cambios externos, Mono actualiza el motor automáticamente y reintenta sin que tengas que tocar nada. |
@@ -63,8 +63,8 @@
 
 ## Instalación
 
-1. Tocá **[Descargar Mono v1.6 Oficial (APK)](https://github.com/Draggypy/mono-player/releases/download/v1.6/Mono-v1.6-oficial.apk)**.
-2. Instalá **`Mono-v1.6-oficial.apk`** en tu Android (`8.0+`).
+1. Tocá **[Descargar Mono v1.7 Oficial (APK)](https://github.com/Draggypy/mono-player/releases/download/v1.7/Mono-v1.7-oficial.apk)**.
+2. Instalá **`Mono-v1.7-oficial.apk`** en tu Android (`8.0+`).
 3. Abrí la app: entrás directo al reproductor. Elegí o creá tu carpeta de música, o pegá un enlace en la pestaña de Descargas para empezar.
 
 *(Si ya tenías una versión anterior de Mono instalada, se actualiza directo encima conservando tus carpetas.)*
@@ -89,4 +89,4 @@ Hola, soy **Gianni Escandriolo**. Diseño y construyo herramientas minimalistas,
 
 ---
 
-<sub>© 2026 **Gianni Escandriolo** · **Mono v1.6 Oficial** se distribuye de forma gratuita para uso personal. Descargá siempre la versión oficial desde este repositorio.</sub>
+<sub>© 2026 **Gianni Escandriolo** · **Mono v1.7 Oficial** se distribuye de forma gratuita para uso personal. Descargá siempre la versión oficial desde este repositorio.</sub>
