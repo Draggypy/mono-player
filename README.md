@@ -24,16 +24,16 @@
       <td align="center"><b>Mover pistas y crear carpetas</b></td>
     </tr>
     <tr>
-      <td><img src="docs/screenshots/01-player-cassette.png" width="265" alt="Mono Reproductor y Carpetas"/></td>
-      <td><img src="docs/screenshots/02-folder-move.png" width="265" alt="Mono Mover pistas entre carpetas"/></td>
+      <td><img src="docs/screenshots/01-player-cassette.png?v=1.7" width="265" alt="Mono Reproductor y Carpetas"/></td>
+      <td><img src="docs/screenshots/02-folder-move.png?v=1.7" width="265" alt="Mono Mover pistas entre carpetas"/></td>
     </tr>
     <tr>
       <td align="center"><b>Descarga de Música y Playlists</b></td>
       <td align="center"><b>Inicio animado mono.</b></td>
     </tr>
     <tr>
-      <td><img src="docs/screenshots/03-download-playlists.png" width="265" alt="Mono Descargas en segundo plano"/></td>
-      <td><img src="docs/screenshots/04-launch-splash.png" width="265" alt="Mono Inicio Animado"/></td>
+      <td><img src="docs/screenshots/03-download-playlists.png?v=1.7" width="265" alt="Mono Descargas en segundo plano"/></td>
+      <td><img src="docs/screenshots/04-launch-splash.png?v=1.7" width="265" alt="Mono Inicio Animado"/></td>
     </tr>
   </table>
 </div>
