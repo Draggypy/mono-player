@@ -59,18 +59,19 @@ jobs:
           if [[ "$TAG" == *"beta"* || "$TAG" == *"alpha"* || "$TAG" == *"rc"* ]]; then
             PRERELEASE_FLAG="--prerelease"
           fi
-          gh release create "$TAG" "Mono-${TAG}-release.apk" \
-            $PRERELEASE_FLAG \
-            --title "Mono ${TAG}" \
-            --notes "## mono. ${TAG}
+          cat > release_notes.md <<EOF
+          ## mono. ${TAG}
 
-Actualización de **mono.** — reproductor de música local superminimalista, monocromático y cinemático para Android (100 % gratuito).
+          Actualización de **mono.** — reproductor de música local superminimalista, monocromático y cinemático para Android (100 % gratuito).
 
-### Novedades en ${TAG}
-- **Cassette Retro Pixel-Art (años 80) a 60 fps:** carcasa pixelada con tornillos, trapecio inferior, carretes dentados animados y franjas en **rojo, amarillo, verde y azul** exclusivamente dentro del cassette (el resto de la app sigue 100 % monocromático AMOLED).
-- **Header limpio con 2 íconos sin texto:** acceso directo al **apartado de descargas** y a tus **carpetas de música**.
-- **Descarga integrada desde enlace (\`yt-dlp\`):** bajá **canciones individuales o playlists completas** en **Audio** o **Video MP4** directo a tu carpeta elegida, con opción de actualizar el motor en un toque.
-- **Capturas de pantalla y README actualizados.**
+          ### Novedades en ${TAG}
+          - **Cassette Retro Pixel-Art (años 80) a 60 fps:** carcasa pixelada con tornillos, trapecio inferior, carretes dentados animados y franjas en **rojo, amarillo, verde y azul** exclusivamente dentro del cassette (el resto de la app sigue 100 % monocromático AMOLED).
+          - **Header limpio con 2 íconos sin texto:** acceso directo al **apartado de descargas** y a tus **carpetas de música**.
+          - **Descarga integrada desde enlace (yt-dlp):** bajá **canciones individuales o playlists completas** en **Audio** o **Video MP4** directo a tu carpeta elegida, con opción de actualizar el motor en un toque.
+          - **Capturas de pantalla y README actualizados.**
 
-### Instalación
-Descargá **\`Mono-${TAG}-release.apk\`** e instalalo sobre tu versión anterior (misma firma)."
+          ### Instalación
+          Descargá **Mono-${TAG}-release.apk** e instalalo sobre tu versión anterior (misma firma).
+          EOF
+          sed -i 's/^          //' release_notes.md
+          gh release create "$TAG" "Mono-${TAG}-release.apk" $PRERELEASE_FLAG --title "Mono ${TAG}" --notes-file release_notes.md
