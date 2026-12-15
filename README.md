@@ -44,4 +44,4 @@
 ## Instalación
 
 1. Entrá a **[Releases](https://github.com/Draggypy/mono-player/releases/latest)**.
-2. Descargá **`Mono-v1.1-release.apk`** e instalalo en tu Android (`8.0+`).
+2. Descargá **`Mono-v1.2-release.apk`** e instalalo en tu Android (`8.0+`).
