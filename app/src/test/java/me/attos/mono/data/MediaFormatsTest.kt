@@ -1,11 +1,19 @@
 package me.attos.mono.data
 
+import me.attos.mono.download.MediaDownloader
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MediaFormatsTest {
+
+    @Test
+    fun detectsPlaylistUrlsCorrectly() {
+        assertTrue(MediaDownloader.looksLikePlaylist("https://www.youtube.com/playlist?list=PL12345"))
+        assertTrue(MediaDownloader.looksLikePlaylist("https://www.youtube.com/watch?v=abc&list=RD123"))
+        assertFalse(MediaDownloader.looksLikePlaylist("https://www.youtube.com/watch?v=dQw4w9WgXcQ"))
+    }
 
     @Test
     fun recognizesAllCommonAndRareAudioAndVideoFormats() {

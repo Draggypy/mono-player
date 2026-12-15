@@ -44,6 +44,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -91,6 +92,7 @@ import me.attos.mono.data.MediaFormats
 import me.attos.mono.data.MusicFolder
 import me.attos.mono.data.Track
 import me.attos.mono.playback.PlaybackService
+import me.attos.mono.ui.components.DownloadSection
 import me.attos.mono.ui.components.RetroTapeDeck
 import me.attos.mono.ui.theme.MonoColors
 import me.attos.mono.ui.theme.MonoTheme
@@ -119,6 +121,7 @@ private fun MonoApp() {
     var isScanning by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
     var showFolderSheet by remember { mutableStateOf(false) }
+    var showDownloadView by remember { mutableStateOf(false) }
 
     // Media3 controller state
     var controller by remember { mutableStateOf<MediaController?>(null) }
@@ -276,9 +279,10 @@ private fun MonoApp() {
             .statusBarsPadding()
             .navigationBarsPadding()
     ) {
-        if (folders.isEmpty()) {
+        if (folders.isEmpty() && !showDownloadView) {
             EmptyOnboardingScreen(
-                onPickFolder = { folderPickerLauncher.launch(null) }
+                onPickFolder = { folderPickerLauncher.launch(null) },
+                onOpenDownloads = { showDownloadView = true }
             )
         } else {
             Column(
@@ -286,7 +290,7 @@ private fun MonoApp() {
                     .fillMaxSize()
                     .padding(horizontal = 16.dp)
             ) {
-                // Minimalist Header
+                // Minimalist Header: wordmark + 2 icon-only buttons (Player/Download + Folder)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -300,11 +304,18 @@ private fun MonoApp() {
                             color = MonoColors.AccentWhite,
                             fontSize = 24.sp,
                             fontWeight = FontWeight.Black,
-                            letterSpacing = (-0.8).sp
+                            letterSpacing = (-0.8).sp,
+                            modifier = Modifier.clickable { showDownloadView = false }
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = if (isScanning) "escaneando..." else "${tracks.size} pistas",
+                            text = if (showDownloadView) {
+                                "descargas"
+                            } else if (isScanning) {
+                                "escaneando..."
+                            } else {
+                                "${tracks.size} pistas"
+                            },
                             color = MonoColors.InkMuted,
                             fontSize = 12.sp,
                             fontFamily = FontFamily.Monospace,
@@ -313,30 +324,56 @@ private fun MonoApp() {
                     }
 
                     Row(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(MonoColors.Surface2)
-                            .clickable { showFolderSheet = true }
-                            .padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.FolderOpen,
-                            contentDescription = "Carpetas",
-                            tint = MonoColors.InkPrimary,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Text(
-                            text = if (folders.size == 1) folders.first().displayName else "${folders.size} carpetas",
-                            color = MonoColors.InkPrimary,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        // Icon 1: Player / Link Downloader (no text, clean CRM-style pill)
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(
+                                    if (showDownloadView) MonoColors.AccentWhite else MonoColors.Surface2
+                                )
+                                .clickable { showDownloadView = !showDownloadView },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.SmartDisplay,
+                                contentDescription = "Descargar",
+                                tint = if (showDownloadView) MonoColors.Black else MonoColors.InkPrimary,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+
+                        // Icon 2: Music Folders (no text)
+                        Box(
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(MonoColors.Surface2)
+                                .clickable { showFolderSheet = true },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.FolderOpen,
+                                contentDescription = "Carpetas",
+                                tint = MonoColors.InkPrimary,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
                     }
                 }
+
+                if (showDownloadView) {
+                    val primaryFolder = folders.firstOrNull()
+                    DownloadSection(
+                        targetFolderUri = primaryFolder?.let { runCatching { Uri.parse(it.uriString) }.getOrNull() },
+                        targetFolderName = primaryFolder?.displayName,
+                        onDownloadCompleted = { refreshLibrary() },
+                        modifier = Modifier.weight(1f)
+                    )
+                } else {
 
                 // Cinematic Retro Tape Deck + Minimal Player Controls
                 val effectiveDuration = if (durationMs > 0L) durationMs else (currentTrack?.durationMs ?: 0L)
@@ -621,6 +658,7 @@ private fun MonoApp() {
                         }
                     }
                 }
+                }
             }
         }
     }
@@ -649,7 +687,10 @@ private fun MonoApp() {
 }
 
 @Composable
-private fun EmptyOnboardingScreen(onPickFolder: () -> Unit) {
+private fun EmptyOnboardingScreen(
+    onPickFolder: () -> Unit,
+    onOpenDownloads: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -699,6 +740,29 @@ private fun EmptyOnboardingScreen(onPickFolder: () -> Unit) {
                 color = MonoColors.Black,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold
+            )
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(14.dp))
+                .background(MonoColors.Surface2)
+                .clickable(onClick = onOpenDownloads)
+                .padding(horizontal = 20.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.SmartDisplay,
+                contentDescription = null,
+                tint = MonoColors.InkPrimary,
+                modifier = Modifier.size(17.dp)
+            )
+            Text(
+                text = "Descargar desde enlace",
+                color = MonoColors.InkPrimary,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.Medium
             )
         }
     }
