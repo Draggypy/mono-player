@@ -4,14 +4,17 @@
 
 # mono.
 
-**Reproductor de música y descargador de canciones, videos y playlists para Android.**  
-*Estilo minimalista monocromático con cassette retro pixel-art · Versión Oficial v1.7 · 100% Gratis*
+**Reproductor de música y descargador de canciones, videos y playlists de YouTube para Android.**  
+*Estilo minimalista monocromático con cassette retro pixel-art · Versión Oficial v1.9 · 100% Gratis*
 
-[![Descargar Oficial v1.7](https://img.shields.io/badge/Android-Descargar%20Mono%20v1.7%20Oficial-0A0A0A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/download/v1.7/Mono-v1.7-oficial.apk)
+[![Descargar Oficial v1.9](https://img.shields.io/badge/Android-Descargar%20Mono%20v1.9%20Oficial-0A0A0A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/download/v1.9/Mono-v1.9-oficial.apk)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-1A1A1A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/latest)
 [![Gratis](https://img.shields.io/badge/Descarga-100%25%20Gratis-303030?style=for-the-badge)](#instalación)
 
 </div>
+
+> [!IMPORTANT]
+> **Compatibilidad de descargas y playlists:** El descargador integrado de **mono.** funciona **únicamente con enlaces y playlists de YouTube** (`youtube.com`, `youtu.be`, `music.youtube.com`). **No funciona con Spotify, SoundCloud, Apple Music, Deezer ni otras plataformas.**
 
 ---
 
@@ -28,7 +31,7 @@
       <td><img src="docs/screenshots/02-folder-move.png?v=1.7" width="265" alt="Mono Mover pistas entre carpetas"/></td>
     </tr>
     <tr>
-      <td align="center"><b>Descarga de Música y Playlists</b></td>
+      <td align="center"><b>Descarga de Música y Playlists (YouTube)</b></td>
       <td align="center"><b>Inicio animado mono.</b></td>
     </tr>
     <tr>
@@ -42,15 +45,17 @@
 
 ## Cómo funciona
 
-**mono.** combina un reproductor offline súper limpio con un descargador integrado pensado para organizar toda tu música por carpetas sin fricción:
+**mono.** combina un reproductor offline súper limpio con ecualizador retro y un descargador integrado **exclusivo para YouTube** pensado para organizar toda tu música por carpetas sin fricción:
 
 | Función | Qué podés hacer |
 |---|---|
 | **Reproductor minimalista** | Estética monocromática en negro AMOLED con scroll vertical completo, buscador instantáneo, reproducción en segundo plano y controles en pantalla bloqueada. |
-| **Cassette retro pixel-art** | Animación a 60 fps con paleta retro (**marrón clásico, arena pastel, verde bosque oscuro y terracota suave**) exclusivamente en el cassette y en el logo animado **`mono.`** cuando suena la música o al abrir la app. |
+| **Cassette retro pixel-art** | Animación a 60 fps con paleta retro (**marrón clásico, arena pastel, verde bosque oscuro y terracota suave**) en el cassette, en la consola de ecualización y en el logo animado **`mono.`**. |
+| **Ecualizador retro + Pitch y Velocidad** | Ecualizador gráfico personalizable banda por banda con presets (**Normal, Rock, Jazz, Pop, Clásica, Electrónica, Graves+, Vocal, Acústica, Vintage y Personalizado**), control de **Pitch (tono en semitonos)**, **Velocidad (0.50x–2.00x)** con **Modo Cinta** y **Ganancia / Volumen extra**. |
+| **Orden personalizado de pistas** | Dentro de cada carpeta activá **Ordenar** para subir, bajar o fijar arriba del todo las canciones que más escuchás. El orden se guarda automáticamente. |
 | **Carpetas estilo Drive** | Navegá tu música agrupada en tarjetas clicables. Creá **carpetas nuevas dentro de la app**, importá carpetas de tu dispositivo y **mové cualquier pista** de una carpeta a otra en un toque. |
-| **Descargas en segundo plano** | Pegá un enlace para bajar **Audio MP3**, **Video MP4** o **playlists completas** eligiendo en qué carpeta guardar. Podés salir de la app o apagar la pantalla: sigue bajando en segundo plano y te envía una notificación al terminar. |
-| **Motor auto-actualizable** | Si una descarga falla por cambios externos, Mono actualiza el motor automáticamente y reintenta sin que tengas que tocar nada. |
+| **Descargas en segundo plano (Solo YouTube)** | Pegá un enlace de **YouTube** para bajar **Audio MP3**, **Video MP4** o **playlists completas de YouTube** eligiendo en qué carpeta guardar. *No compatible con Spotify, SoundCloud ni otras apps.* |
+| **Motor auto-actualizable** | Si una descarga falla por cambios externos en YouTube, Mono actualiza el motor automáticamente y reintenta sin que tengas que tocar nada. |
 | **Actualizaciones directas** | Desde el ícono de **Ajustes** verificás si hay una versión nueva y la descargás directo con el gestor de descargas nativo de Android. |
 
 ---
@@ -63,9 +68,9 @@
 
 ## Instalación
 
-1. Tocá **[Descargar Mono v1.7 Oficial (APK)](https://github.com/Draggypy/mono-player/releases/download/v1.7/Mono-v1.7-oficial.apk)**.
-2. Instalá **`Mono-v1.7-oficial.apk`** en tu Android (`8.0+`).
-3. Abrí la app: entrás directo al reproductor. Elegí o creá tu carpeta de música, o pegá un enlace en la pestaña de Descargas para empezar.
+1. Tocá **[Descargar Mono v1.9 Oficial (APK)](https://github.com/Draggypy/mono-player/releases/download/v1.9/Mono-v1.9-oficial.apk)**.
+2. Instalá **`Mono-v1.9-oficial.apk`** en tu Android (`8.0+`).
+3. Abrí la app: entrás directo al reproductor. Elegí o creá tu carpeta de música, o pegá un enlace de YouTube en la pestaña de Descargas para empezar.
 
 *(Si ya tenías una versión anterior de Mono instalada, se actualiza directo encima conservando tus carpetas.)*
 
@@ -89,4 +94,4 @@ Hola, soy **Gianni Escandriolo**. Diseño y construyo herramientas minimalistas,
 
 ---
 
-<sub>© 2026 **Gianni Escandriolo** · **Mono v1.7 Oficial** se distribuye de forma gratuita para uso personal. Descargá siempre la versión oficial desde este repositorio.</sub>
+<sub>© 2026 **Gianni Escandriolo** · **Mono v1.9 Oficial** se distribuye de forma gratuita para uso personal. Descargá siempre la versión oficial desde este repositorio.</sub>
