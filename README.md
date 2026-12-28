@@ -4,10 +4,10 @@
 
 # mono.
 
-**Reproductor de música y descargador de canciones, videos y playlists para Android.**  
-*Estilo minimalista monocromático con cassette retro pixel-art · Versión Oficial v1.7 · 100% Gratis*
+**Reproductor de música y video, y descargador de canciones, videos y playlists para Android.**  
+*Estilo minimalista monocromático con cassette retro pixel-art · Versión Oficial v1.9 · 100% Gratis*
 
-[![Descargar Oficial v1.7](https://img.shields.io/badge/Android-Descargar%20Mono%20v1.7%20Oficial-0A0A0A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/download/v1.7/Mono-v1.7-oficial.apk)
+[![Descargar Oficial v1.9](https://img.shields.io/badge/Android-Descargar%20Mono%20v1.9%20Oficial-0A0A0A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/download/v1.9/Mono-v1.9-oficial.apk)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-1A1A1A?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Draggypy/mono-player/releases/latest)
 [![Gratis](https://img.shields.io/badge/Descarga-100%25%20Gratis-303030?style=for-the-badge)](#instalación)
 
@@ -42,30 +42,31 @@
 
 ## Cómo funciona
 
-**mono.** combina un reproductor offline súper limpio con un descargador integrado pensado para organizar toda tu música por carpetas sin fricción:
+**mono.** combina un reproductor offline súper limpio de música y video con un descargador integrado pensado para organizar toda tu biblioteca por carpetas sin fricción:
 
 | Función | Qué podés hacer |
 |---|---|
-| **Reproductor minimalista** | Estética monocromática en negro AMOLED con scroll vertical completo, buscador instantáneo, reproducción en segundo plano y controles en pantalla bloqueada. |
-| **Cassette retro pixel-art** | Animación a 60 fps con paleta retro (**marrón clásico, arena pastel, verde bosque oscuro y terracota suave**) exclusivamente en el cassette y en el logo animado **`mono.`** cuando suena la música o al abrir la app. |
-| **Carpetas estilo Drive** | Navegá tu música agrupada en tarjetas clicables. Creá **carpetas nuevas dentro de la app**, importá carpetas de tu dispositivo y **mové cualquier pista** de una carpeta a otra en un toque. |
-| **Descargas en segundo plano** | Pegá un enlace para bajar **Audio MP3**, **Video MP4** o **playlists completas** eligiendo en qué carpeta guardar. Podés salir de la app o apagar la pantalla: sigue bajando en segundo plano y te envía una notificación al terminar. |
-| **Motor auto-actualizable** | Si una descarga falla por cambios externos, Mono actualiza el motor automáticamente y reintenta sin que tengas que tocar nada. |
-| **Actualizaciones directas** | Desde el ícono de **Ajustes** verificás si hay una versión nueva y la descargás directo con el gestor de descargas nativo de Android. |
+| **Inicio por carpetas + Now Playing** | Vista principal ordenada por carpetas con pantalla dedicada *Now Playing*, cola *A continuación (Up Next)*, mini-reproductor flotante con controles completos y reproducción en segundo plano. |
+| **Cassette retro + transición CRT** | Estética monocromática AMOLED con cassette retro pixel-art a 60 fps y transición CRT fluida con desenfoque al pasar de audio a video. |
+| **Video estilo VLC + Subtítulos** | Pantalla completa horizontal con soporte para subtítulos embebidos y externos (`.srt`, `.vtt`, `.ass`), ajuste de tamaño y sincronización (`-0.5s / 0.0s / +0.5s`). |
+| **Ecualizador DSP de 5 bandas** | Ecualizador Biquad integrado sin caída de volumen ni bombeo, accesible desde el reproductor. |
+| **Organización por carpetas** | Creá carpetas dentro de la app, reordená carpetas o pistas arrastrando (*drag-and-drop*) y mové varias pistas a la vez con selección múltiple. |
+| **Descargas con selector de calidad** | Pegá un enlace para bajar **Audio MP3**, **Video MP4** o **playlists completas** eligiendo calidad y carpeta destino en segundo plano. |
+| **Actualizaciones directas** | Desde el ícono de **Actualizaciones** verificás si hay una versión nueva y la descargás directo con el gestor de descargas nativo de Android. |
 
 ---
 
 ## Formatos compatibles
 
-`MP3` · `MP4` · `M4A` · `AAC` · `FLAC` · `OGG` · `OPUS` · `WAV` · `WEBM` · `MKV` y más.
+`MP3` · `MP4` · `M4A` · `AAC` · `FLAC` · `OGG` · `OPUS` · `WAV` · `WEBM` · `MKV` · Subtítulos `SRT` · `VTT` · `ASS` y más.
 
 ---
 
 ## Instalación
 
-1. Tocá **[Descargar Mono v1.7 Oficial (APK)](https://github.com/Draggypy/mono-player/releases/download/v1.7/Mono-v1.7-oficial.apk)**.
-2. Instalá **`Mono-v1.7-oficial.apk`** en tu Android (`8.0+`).
-3. Abrí la app: entrás directo al reproductor. Elegí o creá tu carpeta de música, o pegá un enlace en la pestaña de Descargas para empezar.
+1. Tocá **[Descargar Mono v1.9 Oficial (APK)](https://github.com/Draggypy/mono-player/releases/download/v1.9/Mono-v1.9-oficial.apk)**.
+2. Instalá **`Mono-v1.9-oficial.apk`** en tu Android (`8.0+`).
+3. Abrí la app: entrás directo a tus carpetas. Elegí o creá tu carpeta de música, o pegá un enlace en la pestaña de Descargas para empezar.
 
 *(Si ya tenías una versión anterior de Mono instalada, se actualiza directo encima conservando tus carpetas.)*
 
@@ -89,4 +90,4 @@ Hola, soy **Gianni Escandriolo**. Diseño y construyo herramientas minimalistas,
 
 ---
 
-<sub>© 2026 **Gianni Escandriolo** · **Mono v1.7 Oficial** se distribuye de forma gratuita para uso personal. Descargá siempre la versión oficial desde este repositorio.</sub>
+<sub>© 2026 **Gianni Escandriolo** · **Mono v1.9 Oficial** se distribuye de forma gratuita para uso personal. Descargá siempre la versión oficial desde este repositorio.</sub>
